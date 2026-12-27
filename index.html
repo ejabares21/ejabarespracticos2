@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061325" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Puerto Mazagón · Huelva</title>
+  <style>
+    :root {
+      --navy: #0b2545;
+      --orange: #f97316;
+      --red: #dc2626;
+    }
+    [data-theme="dark"] {
+      --bg: #061325;
+      --surface: #0e223d;
+      --surface-2: #143055;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,.12);
+    }
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #e8eef6;
+      --text: #0b2545;
+      --muted: #475569;
+      --border: rgba(11,37,69,.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--navy); color: #fff;
+      border-bottom: 3px solid var(--orange);
+    }
+    header h1 { margin: 0; font-size: 1.05rem; letter-spacing: .2px; }
+    .actions { display: flex; gap: 8px; }
+    button, a.btn {
+      border: 0; border-radius: 10px; padding: 10px 14px;
+      font-weight: 600; font-size: .92rem; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-alert { background: var(--red); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+    .tile {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+      padding: 16px; border-radius: 14px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); text-align: left;
+    }
+    .tile strong { font-size: 1rem; }
+    .tile span { font-size: .82rem; color: var(--muted); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: rgba(249,115,22,.18); color: var(--orange); }
+    .section { display: none; }
+    .section.active { display: grid; gap: 14px; }
+    iframe { width: 100%; height: 62vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--navy); border-top: 1px solid rgba(255,255,255,.15);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    nav button {
+      background: transparent; color: #cbd5e1; border-radius: 8px;
+      padding: 8px 4px; font-size: .75rem; flex-direction: column; gap: 2px;
+    }
+    nav button.active { color: #fff; background: rgba(249,115,22,.28); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚓ Mazagón · Huelva</h1>
+    <div class="actions">
+      <button class="btn-ghost" id="refreshBtn" title="Actualizar">↻</button>
+      <button class="btn-ghost" id="themeBtn" title="Cambiar tema">☀ / ☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="sec-home" class="section active">
+      <div class="card">
+        <span class="badge">MVP PWA · Sin registro</span>
+        <h2 style="margin-top:8px;">Panel operativo rápido</h2>
+        <p>Acceso directo a maniobras, mareas, viento y tráfico marítimo sin almacenar datos.</p>
+        <div class="grid-2">
+          <button class="tile" data-go="atraques"><strong>Prácticos Huelva</strong><span>PDF previsiones públicas</span></button>
+          <button class="tile" data-go="mareas"><strong>Mareas Mazagón</strong><span>Tabla de mareas</span></button>
+          <button class="tile" data-go="viento"><strong>Viento Windguru</strong><span>Spot Mazagón</span></button>
+          <button class="tile" data-go="barcos"><strong>Barcos en vivo</strong><span>VesselFinder / MarineTraffic</span></button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Instalar en el móvil (0 €)</h2>
+        <p><strong>iPhone (Safari):</strong> Compartir → <em>Añadir a pantalla de inicio</em>.<br>
+        <strong>Android (Chrome):</strong> Menú ⋮ → <em>Instalar aplicación</em>.</p>
+      </div>
+    </section>
+
+    <section id="sec-atraques" class="section">
+      <div class="card">
+        <h2>Previsión de atraques · Prácticos de Huelva</h2>
+        <p>Si el visor interno no carga en tu móvil, abre el PDF directamente.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-primary" id="pdfDirectLink" href="https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf" target="_blank" rel="noopener">Abrir PDF directo</a>
+          <button class="btn btn-secondary" id="reloadPdfBtn">Forzar recarga</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" src="https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf" title="Previsiones Prácticos de Huelva"></iframe>
+    </section>
+
+    <section id="sec-mareas" class="section">
+      <div class="card">
+        <h2>Horarios de mareas · Puerto de Mazagón</h2>
+        <p>Consulta la tabla actualizada de pleamares y bajamares.</p>
+        <a class="btn btn-primary" href="https://tablademareas.com/es/huelva/mazagon" target="_blank" rel="noopener">Abrir Tabla de Mareas</a>
+      </div>
+    </section>
+
+    <section id="sec-viento" class="section">
+      <div class="card">
+        <h2>Previsión de viento · Windguru Mazagón</h2>
+        <p>Unidades en nudos (<code>knots</code>). Si quieres cambiar de spot o modelo, ajusta <code>s=</code> y <code>m=</code> en la URL.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://www.windguru.cz/39598" target="_blank" rel="noopener">Abrir en Windguru</a>
+          <button class="btn btn-secondary" id="reloadWindBtn">Recargar widget</button>
+        </div>
+      </div>
+      <iframe
+        id="windFrame"
+        src="https://www.windguru.cz/widget-fcst-iframe.php?s=39598&m=3&uid=wg_fwdg_39598&wj=knots&tj=c&odh=0&doh=24&fhours=240&vt=forecasts&p=WINDSPD,GUST,MWINDSPD,SMER,TMP,TMPE,WCHILL,FLHGT,CDC,TCDC,APCPs,SLP,RH,RATING&hostname=&url="
+        title="Widget Windguru Mazagón"
+        style="height: 520px;"
+      ></iframe>
+    </section>
+
+    <section id="sec-barcos" class="section">
+      <div class="card">
+        <h2>Posición de barcos · Ría de Huelva / Mazagón</h2>
+        <p>Elige el proveedor AIS que prefieras en cada guardia.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://www.vesselfinder.com/" target="_blank" rel="noopener">VesselFinder</a>
+          <a class="btn btn-alert" href="https://www.marinetraffic.com/" target="_blank" rel="noopener">MarineTraffic</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-go="home">🏠<span>Inicio</span></button>
+    <button data-go="atraques">📋<span>Atraques</span></button>
+    <button data-go="mareas">🌊<span>Mareas</span></button>
+    <button data-go="viento">💨<span>Viento</span></button>
+    <button data-go="barcos">🚢<span>Barcos</span></button>
+  </nav>
+
+  <script>
+    const root = document.documentElement;
+    const sections = document.querySelectorAll('.section');
+    const navButtons = document.querySelectorAll('nav button');
+
+    function go(tab) {
+      sections.forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
+      navButtons.forEach(b => b.classList.toggle('active', b.dataset.go === tab));
+    }
+    document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => go(el.dataset.go)));
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#061325' : '#0b2545';
+    });
+
+    function reloadPdf() {
+      const base = 'https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf';
+      const busted = base + '?v=' + Date.now();
+      document.getElementById('pdfFrame').src = busted;
+      document.getElementById('pdfDirectLink').href = busted;
+    }
+
+    const windBase = document.getElementById('windFrame').src;
+    function reloadWind() {
+      document.getElementById('windFrame').src = windBase + '&_t=' + Date.now();
+    }
+
+    document.getElementById('reloadPdfBtn').addEventListener('click', reloadPdf);
+    document.getElementById('reloadWindBtn').addEventListener('click', reloadWind);
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      reloadPdf();
+      reloadWind();
+    });
+  </script>
+</body>
+</html>
