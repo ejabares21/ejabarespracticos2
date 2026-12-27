@@ -1,337 +1,303 @@
-<!doctype html>
-<html lang="es" data-theme="dark">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#061325" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2545" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mazagón PWA" />
+
+  <title>Puerto Mazagón · Prácticos Huelva</title>
+
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png.PNG?v=2" />
-  <title>Puerto Mazagón · Huelva</title>
+
   <style>
     :root {
-      --navy: #0b2545;
-      --orange: #f97316;
-      --red: #dc2626;
-    }
-    [data-theme="dark"] {
       --bg: #061325;
-      --surface: #0e223d;
-      --surface-2: #143055;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,.12);
+      --surface: #0b2545;
+      --surface-alt: #10325c;
+      --accent: #f97316;
+      --accent-active: #ea580c;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
     }
-    [data-theme="light"] {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-2: #e8eef6;
-      --text: #0b2545;
-      --muted: #475569;
-      --border: rgba(11,37,69,.14);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 88px;
-    }
-    header {
-      position: sticky; top: 0; z-index: 10;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px;
-      background: var(--navy); color: #fff;
-      border-bottom: 3px solid var(--orange);
-    }
-    header h1 { margin: 0; font-size: 1.05rem; letter-spacing: .2px; }
-    .actions { display: flex; gap: 8px; }
-    button, a.btn {
-      border: 0; border-radius: 10px; padding: 10px 14px;
-      font-weight: 600; font-size: .92rem; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; }
-    .btn-primary { background: var(--orange); color: #fff; }
-    .btn-alert { background: var(--red); color: #fff; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    main { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; line-height: 1.4; }
-    .menu-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .big-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 6px solid var(--orange);
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
       color: var(--text);
-      text-align: left;
-      transition: transform .12s ease, background .15s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
     }
-    .big-btn.is-active {
-      background: var(--surface-2);
-      border-color: var(--orange);
-    }
-    .big-btn.is-alert {
-      border-left-color: var(--red);
-    }
-    .big-btn:active {
-      transform: scale(.99);
-    }
-    .big-btn-left {
+
+    .app-header {
+      height: calc(56px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      padding-left: 16px;
+      padding-right: 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 14px;
-      pointer-events: none;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
     }
-    .big-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(249,115,22,.16);
-      display: grid;
-      place-items: center;
-      font-size: 1.55rem;
-      flex-shrink: 0;
+
+    .app-main {
+      height: calc(100vh - (56px + env(safe-area-inset-top)) - (72px + env(safe-area-inset-bottom)));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
     }
-    .big-btn.is-alert .big-icon {
-      background: rgba(220,38,38,.16);
+
+    .seccion {
+      display: none;
+      height: 100%;
+      width: 100%;
     }
-    .big-label {
+
+    .seccion.activa {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
     }
-    .big-label strong {
-      font-size: 1.12rem;
+
+    .seccion.activa.full-embed {
+      justify-content: flex-start;
+      align-items: stretch;
     }
-    .big-label span {
-      font-size: .84rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .big-chevron {
-      font-size: 1.3rem;
-      color: var(--orange);
+
+    .btn-actualizar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 32px;
+      font-size: 1.05rem;
       font-weight: 700;
-      pointer-events: none;
+      cursor: pointer;
+      min-width: 180px;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+      transition: transform 0.1s ease, background 0.15s ease;
     }
-    .section { display: none; }
-    .section.active { display: grid; gap: 14px; }
-    iframe { width: 100%; height: 62vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      background: var(--navy); border-top: 1px solid rgba(255,255,255,.15);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+
+    .btn-actualizar:active {
+      background: var(--accent-active);
+      transform: scale(0.97);
     }
-    nav button {
-      background: transparent; color: #cbd5e1; border-radius: 8px;
-      padding: 8px 4px; font-size: .75rem; flex-direction: column; gap: 2px;
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      min-width: 180px;
     }
-    nav button span { pointer-events: none; }
-    nav button.active { color: #fff; background: rgba(249,115,22,.28); }
+
+    .btn-link:active {
+      background: #17447a;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      flex: 1;
+      min-height: 420px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .widget-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(72px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn .icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .nav-btn.activo {
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>⚓ Mazagón · Huelva</h1>
-    <div class="actions">
-      <button type="button" class="btn-ghost" id="refreshBtn" title="Actualizar">↻</button>
-      <button type="button" class="btn-ghost" id="themeBtn" title="Cambiar tema">☀ / ☾</button>
-    </div>
-  </header>
+  <header class="app-header" id="header-title">Atraques</header>
 
-  <main>
-    <section id="sec-home" class="section active">
-      <div class="menu-stack">
-        <button type="button" class="big-btn" data-go="atraques">
-          <span class="big-btn-left">
-            <span class="big-icon">📋</span>
-            <span class="big-label">
-              <strong>Atraques</strong>
-              <span>Previsión de Prácticos de Huelva (PDF)</span>
-            </span>
-          </span>
-          <span class="big-chevron">›</span>
-        </button>
-
-        <button type="button" class="big-btn" data-go="mareas">
-          <span class="big-btn-left">
-            <span class="big-icon">🌊</span>
-            <span class="big-label">
-              <strong>Mareas</strong>
-              <span>Horarios del puerto de Mazagón</span>
-            </span>
-          </span>
-          <span class="big-chevron">›</span>
-        </button>
-
-        <button type="button" class="big-btn" data-go="viento">
-          <span class="big-btn-left">
-            <span class="big-icon">💨</span>
-            <span class="big-label">
-              <strong>Viento</strong>
-              <span>Previsión de Windguru Mazagón</span>
-            </span>
-          </span>
-          <span class="big-chevron">›</span>
-        </button>
-
-        <button type="button" class="big-btn is-alert" data-go="barcos">
-          <span class="big-btn-left">
-            <span class="big-icon">🚢</span>
-            <span class="big-label">
-              <strong>Barcos</strong>
-              <span>Posición AIS en VesselFinder / MarineTraffic</span>
-            </span>
-          </span>
-          <span class="big-chevron">›</span>
-        </button>
-      </div>
+  <main class="app-main">
+    <!-- ATRAQUES: solo botón naranja Actualizar -->
+    <section id="sec-atraques" class="seccion activa">
+      <button type="button" class="btn-actualizar" data-action="forzar-recarga">Actualizar</button>
     </section>
 
-    <section id="sec-atraques" class="section">
-      <div class="card">
-        <h2>Previsión de atraques · Prácticos de Huelva</h2>
-        <p>Si el visor interno no carga en tu móvil, abre el PDF directamente.</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-primary" id="pdfDirectLink" href="https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf" target="_blank" rel="noopener">Abrir PDF directo</a>
-          <button type="button" class="btn btn-secondary" id="reloadPdfBtn">Forzar recarga</button>
-        </div>
+    <!-- MAREAS: widget embebido de Mareando + acceso directo -->
+    <section id="sec-mareas" class="seccion full-embed">
+      <div class="widget-wrap">
+        <iframe
+          id="mareando-frame"
+          src="https://mareando.es/widget/"
+          title="Widget de mareas - Mareando"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       </div>
-      <iframe id="pdfFrame" src="https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf" title="Previsiones Prácticos de Huelva"></iframe>
+      <a
+        class="btn-link"
+        href="https://mareando.es/widget/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir Mareando
+      </a>
     </section>
 
-    <section id="sec-mareas" class="section">
-      <div class="card">
-        <h2>Horarios de mareas · Puerto de Mazagón</h2>
-        <p>Consulta la tabla actualizada de pleamares y bajamares.</p>
-        <a class="btn btn-primary" href="https://tablademareas.com/es/huelva/mazagon" target="_blank" rel="noopener">Abrir Tabla de Mareas</a>
-      </div>
+    <!-- VIENTO: solo botón naranja Actualizar + acceso WG (39598) -->
+    <section id="sec-viento" class="seccion">
+      <button type="button" class="btn-actualizar" data-action="recargar-viento">Actualizar</button>
+      <a
+        id="wg-link"
+        class="btn-link"
+        href="https://www.windguru.cz/39598"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WG
+      </a>
     </section>
 
-    <section id="sec-viento" class="section">
-      <div class="card">
-        <h2>Previsión de viento · Windguru Mazagón</h2>
-        <p>Unidades en nudos (<code>knots</code>). Si quieres cambiar de spot o modelo, ajusta <code>s=</code> y <code>m=</code> en la URL.</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="https://www.windguru.cz/39598" target="_blank" rel="noopener">Abrir en Windguru</a>
-          <button type="button" class="btn btn-secondary" id="reloadWindBtn">Recargar widget</button>
-        </div>
-      </div>
-      <iframe
-        id="windFrame"
-        src="https://www.windguru.cz/widget-fcst-iframe.php?s=39598&m=3&uid=wg_fwdg_39598&wj=knots&tj=c&odh=0&doh=24&fhours=240&vt=forecasts&p=WINDSPD,GUST,MWINDSPD,SMER,TMP,TMPE,WCHILL,FLHGT,CDC,TCDC,APCPs,SLP,RH,RATING&hostname=&url="
-        title="Widget Windguru Mazagón"
-        style="height: 520px;"
-      ></iframe>
-    </section>
-
-    <section id="sec-barcos" class="section">
-      <div class="card">
-        <h2>Posición de barcos · Ría de Huelva / Mazagón</h2>
-        <p>Elige el proveedor AIS que prefieras en cada guardia.</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="https://www.vesselfinder.com/" target="_blank" rel="noopener">VesselFinder</a>
-          <a class="btn btn-alert" href="https://www.marinetraffic.com/" target="_blank" rel="noopener">MarineTraffic</a>
-        </div>
-      </div>
+    <!-- BARCOS: Tráfico AIS -->
+    <section id="sec-barcos" class="seccion">
+      <a
+        class="btn-link"
+        href="https://www.marinetraffic.com/es/ais/home/centerx:-6.92/centery:37.13/zoom:12"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir MarineTraffic
+      </a>
     </section>
   </main>
 
-  <nav>
-    <button type="button" class="active" data-go="home">🏠<span>Inicio</span></button>
-    <button type="button" data-go="atraques">📋<span>Atraques</span></button>
-    <button type="button" data-go="mareas">🌊<span>Mareas</span></button>
-    <button type="button" data-go="viento">💨<span>Viento</span></button>
-    <button type="button" data-go="barcos">🚢<span>Barcos</span></button>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-btn activo" data-tab="sec-atraques" data-title="Atraques">
+      <span class="icon">⚓</span>
+      <span>Atraques</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="sec-mareas" data-title="Mareas">
+      <span class="icon">🌊</span>
+      <span>Mareas</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="sec-viento" data-title="Viento">
+      <span class="icon">💨</span>
+      <span>Viento</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="sec-barcos" data-title="Barcos">
+      <span class="icon">🚢</span>
+      <span>Barcos</span>
+    </button>
   </nav>
 
   <script>
-    (function () {
-      const root = document.documentElement;
-      const sections = document.querySelectorAll('.section');
-      const navButtons = document.querySelectorAll('nav button');
-      const bigButtons = document.querySelectorAll('.big-btn');
+    const headerTitle = document.getElementById('header-title');
 
-      function go(tab) {
-        if (!tab) return;
-        sections.forEach(s => s.classList.toggle('active', s.id === 'sec-' + tab));
-        navButtons.forEach(b => b.classList.toggle('active', b.dataset.go === tab));
-        bigButtons.forEach(b => b.classList.toggle('is-active', b.dataset.go === tab));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('.nav-btn');
+      if (navBtn) {
+        const targetId = navBtn.dataset.tab;
+        const title = navBtn.dataset.title || '';
+
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('activo'));
+        navBtn.classList.add('activo');
+
+        document.querySelectorAll('.seccion').forEach((s) => s.classList.remove('activa'));
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) targetSection.classList.add('activa');
+
+        if (headerTitle && title) headerTitle.textContent = title;
+        return;
       }
 
-      // Delegación única en document: funciona siempre aunque haya elementos hijos
-      document.addEventListener('click', (e) => {
-        const trigger = e.target.closest('[data-go]');
-        if (!trigger) return;
-        e.preventDefault();
-        go(trigger.dataset.go);
+      const actionBtn = e.target.closest('[data-action]');
+      if (!actionBtn) return;
+
+      const action = actionBtn.dataset.action;
+
+      if (action === 'forzar-recarga') {
+        if ('caches' in window) {
+          caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))));
+        }
+        window.location.reload();
+      }
+
+      if (action === 'recargar-viento') {
+        const wgLink = document.getElementById('wg-link');
+        if (wgLink) {
+          wgLink.href = `https://www.windguru.cz/39598?t=${Date.now()}`;
+        }
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
-
-      const themeBtn = document.getElementById('themeBtn');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          const metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (metaTheme) metaTheme.content = next === 'dark' ? '#061325' : '#0b2545';
-        });
-      }
-
-      const pdfFrame = document.getElementById('pdfFrame');
-      const pdfDirectLink = document.getElementById('pdfDirectLink');
-      function reloadPdf() {
-        const base = 'https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf';
-        const busted = base + '?v=' + Date.now();
-        if (pdfFrame) pdfFrame.src = busted;
-        if (pdfDirectLink) pdfDirectLink.href = busted;
-      }
-
-      const windFrame = document.getElementById('windFrame');
-      const windBase = windFrame ? windFrame.src : '';
-      function reloadWind() {
-        if (windFrame && windBase) windFrame.src = windBase + '&_t=' + Date.now();
-      }
-
-      const reloadPdfBtn = document.getElementById('reloadPdfBtn');
-      const reloadWindBtn = document.getElementById('reloadWindBtn');
-      const refreshBtn = document.getElementById('refreshBtn');
-
-      if (reloadPdfBtn) reloadPdfBtn.addEventListener('click', reloadPdf);
-      if (reloadWindBtn) reloadWindBtn.addEventListener('click', reloadWind);
-      if (refreshBtn) {
-        refreshBtn.addEventListener('click', () => {
-          reloadPdf();
-          reloadWind();
-        });
-      }
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-      }
-    })();
+    }
   </script>
 </body>
 </html>
