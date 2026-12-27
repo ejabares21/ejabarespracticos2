@@ -52,7 +52,6 @@
       justify-content: center;
       font-weight: 700;
       font-size: 1rem;
-      letter-spacing: 0.3px;
     }
 
     .app-main {
@@ -64,21 +63,15 @@
 
     .seccion {
       display: none;
-      height: 100%;
       width: 100%;
+      height: 100%;
     }
 
     .seccion.activa {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    .seccion.activa.full-embed {
-      justify-content: flex-start;
-      align-items: stretch;
+      gap: 14px;
     }
 
     .btn-actualizar {
@@ -88,19 +81,16 @@
       background: var(--accent);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
-      padding: 16px 32px;
-      font-size: 1.05rem;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      min-width: 180px;
-      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
-      transition: transform 0.1s ease, background 0.15s ease;
+      min-width: 160px;
     }
 
     .btn-actualizar:active {
       background: var(--accent-active);
-      transform: scale(0.97);
     }
 
     .btn-link {
@@ -111,32 +101,49 @@
       color: var(--text);
       text-decoration: none;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 28px;
+      border-radius: 12px;
+      padding: 14px 24px;
       font-size: 1rem;
       font-weight: 700;
-      min-width: 180px;
+      width: 100%;
+      max-width: 360px;
     }
 
-    .btn-link:active {
-      background: #17447a;
-    }
-
-    .widget-wrap {
+    .pdf-frame {
       width: 100%;
       flex: 1;
       min-height: 420px;
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
       border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
     }
 
-    .widget-wrap iframe {
+    .wg-frame {
+      width: 100%;
+      flex: 1;
+      min-height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .mareas-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 12px;
+    }
+
+    .barcos-stack {
       width: 100%;
       height: 100%;
-      border: 0;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
     }
 
     .bottom-nav {
@@ -181,56 +188,57 @@
   <header class="app-header" id="header-title">Atraques</header>
 
   <main class="app-main">
-    <!-- ATRAQUES: solo botón naranja Actualizar -->
+    <!-- ATRAQUES -->
     <section id="sec-atraques" class="seccion activa">
-      <button type="button" class="btn-actualizar" data-action="forzar-recarga">Actualizar</button>
+      <button type="button" class="btn-actualizar" data-action="actualizar-pdf">Actualizar</button>
+      <iframe
+        id="pdf-frame"
+        class="pdf-frame"
+        src="https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf"
+        title="Previsiones Prácticos de Huelva"
+      ></iframe>
     </section>
 
-    <!-- MAREAS: widget embebido de Mareando + acceso directo -->
-    <section id="sec-mareas" class="seccion full-embed">
-      <div class="widget-wrap">
-        <iframe
-          id="mareando-frame"
-          src="https://mareando.es/widget/"
-          title="Widget de mareas - Mareando"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+    <!-- MAREAS: solo el widget de Mareando -->
+    <section id="sec-mareas" class="seccion">
+      <div class="mareas-box">
+        <iframe src="https://mareando.es/widget/marea.php?p=huelva" title="Marea de hoy en Huelva · Mareando" style="width:100%;max-width:420px;height:200px;border:0" loading="lazy"></iframe>
+        <p style="font:12px sans-serif;margin:4px 0"><a href="https://mareando.es/mareas/huelva/">Mareas en Huelva</a> por Mareando</p>
       </div>
-      <a
-        class="btn-link"
-        href="https://mareando.es/widget/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Abrir Mareando
-      </a>
     </section>
 
-    <!-- VIENTO: solo botón naranja Actualizar + acceso WG (39598) -->
+    <!-- VIENTO -->
     <section id="sec-viento" class="seccion">
-      <button type="button" class="btn-actualizar" data-action="recargar-viento">Actualizar</button>
-      <a
-        id="wg-link"
-        class="btn-link"
-        href="https://www.windguru.cz/39598"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        WG
-      </a>
+      <button type="button" class="btn-actualizar" data-action="actualizar-viento">Actualizar</button>
+      <iframe
+        id="wg-frame"
+        class="wg-frame"
+        src="https://www.windguru.cz/39598"
+        title="Windguru Mazagón"
+        loading="lazy"
+      ></iframe>
     </section>
 
-    <!-- BARCOS: Tráfico AIS -->
+    <!-- BARCOS -->
     <section id="sec-barcos" class="seccion">
-      <a
-        class="btn-link"
-        href="https://www.marinetraffic.com/es/ais/home/centerx:-6.92/centery:37.13/zoom:12"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Abrir MarineTraffic
-      </a>
+      <div class="barcos-stack">
+        <a
+          class="btn-link"
+          href="https://www.marinetraffic.com/es/ais/home/centerx:-6.92/centery:37.13/zoom:12"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MarineTraffic
+        </a>
+        <a
+          class="btn-link"
+          href="https://www.vesselfinder.com/?lat=37.13&lon=-6.92&zoom=12"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VesselFinder
+        </a>
+      </div>
     </section>
   </main>
 
@@ -276,19 +284,17 @@
       const actionBtn = e.target.closest('[data-action]');
       if (!actionBtn) return;
 
-      const action = actionBtn.dataset.action;
-
-      if (action === 'forzar-recarga') {
-        if ('caches' in window) {
-          caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))));
+      if (actionBtn.dataset.action === 'actualizar-pdf') {
+        const pdfFrame = document.getElementById('pdf-frame');
+        if (pdfFrame) {
+          pdfFrame.src = `https://amura.huelvapilots.es/Pdfs/PrevisionesPublicas/PrevisionesPublicas.pdf?t=${Date.now()}`;
         }
-        window.location.reload();
       }
 
-      if (action === 'recargar-viento') {
-        const wgLink = document.getElementById('wg-link');
-        if (wgLink) {
-          wgLink.href = `https://www.windguru.cz/39598?t=${Date.now()}`;
+      if (actionBtn.dataset.action === 'actualizar-viento') {
+        const wgFrame = document.getElementById('wg-frame');
+        if (wgFrame) {
+          wgFrame.src = `https://www.windguru.cz/39598?t=${Date.now()}`;
         }
       }
     });
